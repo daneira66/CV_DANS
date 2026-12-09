@@ -34,6 +34,8 @@ local({
 ```{r}
 tribble(
   ~ Degree, ~Advisor,~ Year, ~ Institution, ~ Where,
+  "Maestría en Ciencia de Datos", NA, "2026 - Actualidad", "Universidad Da Vinci", "Virtual, México",
+  "Maestría en Inteligencia Artificial", NA, "2026 - Actualidad", "Universidad Internacional de La Rioja", "Virtual, España",
   "Especialización en Inteligencia Artificial", NA,"2026", "Fundación Universitaria Internacional de la Rioja", "Virtual, Colombia",
   "Especialización en Estadística Aplicada", "Tesis: Relación del deterioro cognitivo con el perfil lipídico en adultos mayores: Un análisis de correspondencias","2019", "Fundación Universitaria Los Libertadores", "Bogotá, Colombia",
   "Especialización en Estadística Aplicada", "Director: Heibar Yesid Rodríguez Pinzón","2019", "Fundación Universitaria Los Libertadores", "Bogotá, Colombia",
@@ -136,10 +138,11 @@ tribble(
 ```{r}
 tribble(
   ~ Curso, ~Duracion, ~ year, ~ Institucion, ~ Lugar,
-  "Gestión del Equipo en Teletrabajo", "Certificado de aprovechamiento - Duración: 22 horas", "26/10/2026", "Universidad Da Vinci", "Virtual, Colombia",
-  "Búsqueda de Información en Internet", "Certificado de aprovechamiento - Duración: 10 horas", "22/10/2026", "Universidad Da Vinci", "Virtual, Colombia",
-  "Programa sin código: No Code y Low Code", "Certificado de aprovechamiento - Duración: 7 horas", "07/05/2026", "Universidad Da Vinci", "Virtual, Colombia",
-  "Diplomado en Fundamentos de Programación y Big Data", "Duración: 150 horas", "19/01/2026 - 15/02/2026", "Universidad Da Vinci", "Virtual, Colombia",
+  "Liderar en la Era Digital: Estrategias y Aptitudes Digitales", "Certificado de aprovechamiento - Duración: 30 horas", "", "Universidad Da Vinci", "Virtual, México",
+  "Gestión del Equipo en Teletrabajo", "Certificado de aprovechamiento - Duración: 22 horas", "26/10/2026", "Universidad Da Vinci", "Virtual, México",
+  "Búsqueda de Información en Internet", "Certificado de aprovechamiento - Duración: 10 horas", "22/10/2026", "Universidad Da Vinci", "Virtual, México",
+  "Programa sin código: No Code y Low Code", "Certificado de aprovechamiento - Duración: 7 horas", "07/05/2026", "Universidad Da Vinci", "Virtual, México",
+  "Diplomado en Fundamentos de Programación y Big Data", "Duración: 150 horas", "19/01/2026 - 15/02/2026", "Universidad Da Vinci", "Virtual, México",
   "Diplomado en Business Intelligence y Análisis de Big Data con Power BI", "Duración: 80 horas", "10/11/2025 - 15/12/2025", "Corporación Instituto Colombiano de Cualificación Empresarial", "Virtual, Colombia",
   "Diplomado en Habilidades Directivas y Liderazgo", "Duración: 96 horas", "02/12/2024 - 06/07/2025", "Fundación Universitaria Internacional de la Rioja", "Virtual, Colombia"
 ) %>% 
