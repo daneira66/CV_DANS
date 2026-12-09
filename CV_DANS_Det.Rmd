@@ -71,10 +71,11 @@ tribble(
   "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Diseñé y validé herramientas de evaluación psicométrica para el sistema de carrera especial del INMLCF.",
   "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Estructuré las pruebas para los grupos funcionales de la entidad.",
   "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Apoyé la planeación y ejecución de los procesos de selección de la carrera especial.",
-  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico}",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Orientación metodológica}",
   "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Apoyé con enfoque psicométrico la planificación y ejecución de los procesos de selección.",
   "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Apoyé la definición de la estructura de pruebas y de los ejes temáticos.",
   "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Hice seguimiento, inspección y control a la elaboración, aplicación, análisis y calificación de las pruebas asignadas por el Despacho del Comisionado Edwin Arturo Ruiz Moreno.",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Orienté metodológicamente al operador en la elaboración, análisis y calificación de las pruebas.",
   "Investigador I","10/2024 - 12/2024","Universidad Nacional de Colombia","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
   "Investigador I","10/2024 - 12/2024","Universidad Nacional de Colombia","Bogotá, Colombia","Analicé la estructura organizacional, el modelo de operación por procesos y el recurso humano de la ADRES.",
   "Investigador I","10/2024 - 12/2024","Universidad Nacional de Colombia","Bogotá, Colombia","Participé en el diagnóstico y en la propuesta de rediseño organizacional de la entidad.",
@@ -95,10 +96,11 @@ tribble(
   "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Formulé y gestioné los indicadores del Sistema Multidimensional de Evaluación para la Calidad Educativa (SMECE).",
   "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Diseñé las historias de usuario de las herramientas de visualización del SMECE e hice seguimiento a su desarrollo e implementación.",
   "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Orienté el procesamiento de datos para la generación de información del SMECE.",
-  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico}",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Orientación metodológica}",
   "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Planeé y diseñé las estructuras de las pruebas escritas y de ejecución de los procesos de selección DIAN y Aerocivil.",
   "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Elaboré el componente técnico de los documentos precontractuales para contratar a las instituciones de educación superior operadoras.",
   "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Apoyé la supervisión del contrato con seguimiento y control de calidad de la construcción, validación, aplicación y calificación de las pruebas.",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Orienté metodológicamente al operador en la construcción y validación de ítems y en el análisis y calificación de las pruebas.",
   "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","\\textit{Rol: Orientación metodológica}",
   "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","Revisé los parámetros técnicos y metodológicos de los ítems construidos para las pruebas escritas del proceso de selección Territorial 2019.",
   "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","Programé y dirigí talleres de validación de ítems con expertos temáticos e hice seguimiento a su cargue en el aplicativo de construcción.",
@@ -160,11 +162,12 @@ tribble(
 # Habilidades
 
 \begin{cvskills}
-  \cvskill{Informática}{R, Python, Shiny, Power BI, SPSS, Winsteps, Markdown}
-  \cvskill{Análisis de datos}{Inferencia estadística, Análisis multivariado, Muestreo, Estadística no paramétrica, Modelos de regresión, Análisis de datos composicionales, Probabilidad, Análisis de inferencia causal, Visualización de datos, Metaanálisis}
-  \cvskill{Psicometría}{Construcción de ítems, Diseño de pruebas, Análisis y calificación de pruebas con TCT, Análisis y calificación de pruebas con TRI}
+  \cvskill{Psicometría}{Diseño de pruebas, Construcción y validación de ítems, Análisis y calificación de pruebas con TCT, Análisis y calificación de pruebas con TRI, Análisis de propiedades psicométricas (validez y confiabilidad), Medición de competencias laborales}
+  \cvskill{Análisis de datos}{Inferencia estadística, Probabilidad, Muestreo, Modelos de regresión, Análisis multivariado, Estadística no paramétrica, Análisis de datos composicionales, Inferencia causal, Metaanálisis, Visualización de datos, Construcción de indicadores}
   \cvskill{Inteligencia Artificial}{Modelos de aprendizaje supervisado, Modelos de aprendizaje no supervisado, Procesamiento de lenguaje natural, Procesamiento de imágenes, Razonamiento automático}
-  \cvskill{Idiomas}{Español, Inglés}
+  \cvskill{Informática}{R (Shiny, R Markdown), Python, Power BI, SPSS, Winsteps, Herramientas No Code / Low Code}
+  \cvskill{Competencias transversales}{Liderazgo, Gestión de equipos remotos, Comunicación técnica escrita, Facilitación de grupos de trabajo, Pensamiento analítico}
+  \cvskill{Idiomas}{Español (nativo), Inglés}
 \end{cvskills}
 
 
