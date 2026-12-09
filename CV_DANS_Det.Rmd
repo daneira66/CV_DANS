@@ -1,7 +1,7 @@
 ---
 name: Daniel Alejandro
 surname: Neira Sierra
-position: "Psicólogo Especialista en Estadística Aplicada e Inteligenca Artificial"
+position: "Psicólogo y analista de datos · Medición psicológica, estadística aplicada e inteligencia artificial"
 address: "Bogotá D.C., Colombia"
 phone: +57 3043553863
 email: "daneira66@outlook.com"
@@ -15,11 +15,18 @@ header-includes:
   - \geometry{left=1.5cm, top=1.5cm, right=1.5cm, bottom=2.0cm}
   - \patchcmd{\cventry}{\begin{cvitems}}{\vspace{0.5mm}\begin{cvitems}}{}{}
   - \patchcmd{\cventry}{\end{cvitems}}{\end{cvitems}\vspace{1mm}}{}{}
+  - \renewenvironment{cvskills}{\vspace{\acvSectionContentTopSkip}\vspace{-1.0mm}\begin{center}\setlength\tabcolsep{1ex}\setlength{\extrarowheight}{0pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} r L{\textwidth * \real{0.76}}}}{\end{tabular*}\end{center}}
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE)
 library(vitae);library(tibble)
+# Permite formato LaTeX (cursiva, negrita) en columnas marcadas con I()
+local({
+  orig <- vitae:::protect_tex_input
+  assignInNamespace("protect_tex_input",
+    function(x, ...) if (inherits(x, "AsIs")) unclass(x) else orig(x, ...), "vitae")
+})
 ```
 
 # Educación
@@ -27,10 +34,12 @@ library(vitae);library(tibble)
 ```{r}
 tribble(
   ~ Degree, ~Advisor,~ Year, ~ Institution, ~ Where,
+  "Maestría en Ciencia de Datos", NA, "2026 - Actualidad", "Universidad Da Vinci", "Virtual, México",
+  "Maestría en Inteligencia Artificial", NA, "2026 - Actualidad", "Universidad Internacional de La Rioja", "Virtual, España",
   "Especialización en Inteligencia Artificial", NA,"2026", "Fundación Universitaria Internacional de la Rioja", "Virtual, Colombia",
   "Especialización en Estadística Aplicada", "Tesis: Relación del deterioro cognitivo con el perfil lipídico en adultos mayores: Un análisis de correspondencias","2019", "Fundación Universitaria Los Libertadores", "Bogotá, Colombia",
   "Especialización en Estadística Aplicada", "Director: Heibar Yesid Rodríguez Pinzón","2019", "Fundación Universitaria Los Libertadores", "Bogotá, Colombia",
-  "Psicología", "Tesis: Propiedades psicómetricas del Inventario de Trastornos de la Conducta Alimetaria (EDI-3) en adultos bogotanos - Fase 2","2012-2016", "Universidad Católica de Colombia", "Bogotá, Colombia",
+  "Psicología", "Tesis: Propiedades psicométricas del Inventario de Trastornos de la Conducta Alimentaria (EDI-3) en adultos bogotanos - Fase 2","2012-2016", "Universidad Católica de Colombia", "Bogotá, Colombia",
   "Psicología", "Directora: Ivonne Alejo","2012-2016", "Universidad Católica de Colombia", "Bogotá, Colombia"
 ) %>% 
   detailed_entries(what=Degree, when=Year, with=Institution, where=Where,why = Advisor)
@@ -55,30 +64,69 @@ tribble(
 ```{r}
 tribble(
   ~Cargo, ~tiempo,~Institucion, ~Ciudad, ~Desc,
-  "Profesional Especializado","04/11/2025 - Actualidad","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Desarrollar herramientas, instrumentos y procedimientos de medición psicológica y de competencias laborales que se requieran en la Oficina de Personal para llevar a cabo los procedimientos, proyectos y actividades relacionadas con la Carrera Especial del Instituto, principalmente en lo concerniente a procesos de selección de ingreso y ascenso, evaluación de desempeño, estudios de seguridad, entre otros.",
-  "Psicómetra de despacho","01/02/2025 - 29/10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Prestar los servicios profesionales con un enfoque psicométrico, para apoyar etapas de planificación y ejecución de los Procesos de Selección, así como, apoyar la definición de la estructura de pruebas y ejes temáticos; además realizar el seguimiento, inspección y control del proceso en la elaboración, aplicación, análisis y calificación de las pruebas asignadas por el Despacho del Comisionado Edwin Arturo Ruiz Moreno.",
-  "Psicólogo experto en psicometría","06/02/2025 - 10/10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Prestar los servicios de profesionales para ejecutar las actividades técnicas y/o expertas requeridas para el diseño y validación de herramientas de evaluación psicométrica, la estructuración de pruebas para grupos funcionales y la planeación y ejecución de procesos de selección para desarrollar el sistema de carrera especial del INMLCF",
-  "Investigador I", "9/10/2024 - 31/12/2024", "Universidad Nacional de Colombia","Bogotá, Colombia","Prestar los servicios profesionales especializados para llevar a cabo actividades relacionadas con los componentes del diagnóstico y propuesta de rediseño organizacional de la ADRES, a partir del análisis de su estructura organizacional, del modelo de operación por procesos y su recurso humano.",
-  "Psicólogo experto en psicometría","22/02/2024 - 15/12/2024","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Prestar los servicios de profesionales para ejecutar las actividades técnicas y/o expertas requeridas para el diseño y validación de herramientas de evaluación psicométrica, la estructuración de pruebas para grupos funcionales y la planeación y ejecución de procesos de selección para desarrollar el sistema de carrera especial del INMLCF",
-  "Analista de datos","15/09/2024 - 25/10/2024","Colegio Colombiano de Psicólogos","Bogotá, Colombia","Realizar el análisis de datos y psicométrico para el proyecto PR11683357 COLPSIC – DINCO – EMBAJADA AMERICANA.",
-  "Profesional de apoyo a pruebas y analista de datos","15/01/2023 - 18/12/2023","Fundación Universitaria del Área Andina","Bogotá, Colombia","Profesional de apoyo y analista de datos para el diseño, construcción, validación, análisis y calificación de las pruebas escritas y de ejecución para los procesos de selección de Entidades del Orden Territorial 2022, Entidades del Orden Nacional 2022 y DIAN 2022 ejecutadas para la Comisión Nacional del servicio Civil.",
-  "Psicólogo","08/02/2023 - 08/01/2024","Secretaría de Educación Distrital","Bogotá, Colombia","Llevar a cabo el procesamiento de datos para la generación de información del Sistema Multidimensional de Evaluación para la Calidad Educativa - SMECE; formular y gestionar los indicadores que harán parte del SMECE; diseñar las historias de usuario para el desarrollo de las herramientas informáticas para la visualización del SMECE y hacer seguimiento al desarrollo e implementación de dichas herramientas.",
-  "Psicólogo","16/08/2022 - 15/01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Llevar a cabo el procesamiento de datos para la generación de información del Sistema Multidimensional de Evaluación para la Calidad Educativa - SMECE; formular y gestionar los indicadores que harán parte del SMECE; diseñar las historias de usuario para el desarrollo de las herramientas informáticas para la visualización del SMECE y hacer seguimiento al desarrollo e implementación de dichas herramientas.",
-  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Planear y  diseñar las pruebas escritas y de ejecución para los procesos de selección DIAN y Aerocivil, lo cual implica la elaboración de las estructuras de prueba, el proceso de construcción y validación de ítems y el análisis y calificación de las pruebas. Además de apoyar en las etapas precontractules y contractuales para la ejecución de los procesos de selección por Instituciones de Educación superior, en lo concerniente a la construcción de documentos precontractuales en el apartado técnico y el apoyo a la supervisión en lo correspondiente a seguimiento y control de calidad de la construcción, validación, aplicación y calificación de las pruebas escritas y de ejecución.",
-  "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia", "Realizar la revisión de los parámetros técnicos y metodológicos de los ítems construidos para las pruebas escritas del proceso de selección Territorial 2019; programar y llevar a cabo talleres de validación de ítems con los expertos temáticos; hacer seguimiento al cargue de los ítems en el aplicativo de construcción; emitir conceptos técnicos frente a las observaciones generadas por la Comisión Nacional del Servicio Civil sobre los ítems revisados.",
-  "Psicólogo consultor","02/2020 - 4/2020","R.H.T. Soluciones y Diagnosticos Empresariales Ltda.","Bogotá, Colombia", "Elaborar ítems para tres (3) pruebas sobre los valores y comportamientos esperados para aspirantes a ingresar a la Policía Nacional, estudiantes de las Escuelas de instrucción y oficiales y suboficiales activos de la Policía Nacional; asistir a sesiones de capacitación y reuniones con la Entidad para entender el funcionamiento de los diferentes procesos; acatar y dar respuesta a las recomendaciones realizadas por los validadores de los ítems.",
-  "Psicólogo de apoyo a la coordinación de pruebas","03/2019 - 12/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","Apoyar y coordinar el diseño y construcción de las pruebas básicas, funcionales y comportamentales para el proceso de selección 437 - Valle del Cauca desarrollado para la Comisión Nacional del Servicio Civil; realizar la revisión de los parámetros técnicos y metodológicos de los ítems construidos para las pruebas escritas del proceso de selección; programar y llevar a cabo talleres de validación de ítems con los expertos temáticos; hacer seguimiento al cargue de los ítems en el aplicativo de construcción; emitir conceptos técnicos frente a las observaciones generadas por la Comisión Nacional del Servicio Civil sobre los ítems revisados.",
-  "Psicólogo de apoyo a la coordinación de pruebas","03/2019 - 12/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","Apoyar y coordinar lel diseño, construcción, validación, aplicación, análisis y calificación de las pruebas escritas de competencias básicas, funcionales y comportamentales del proceso de selección 437 - Valle del Cauca de la Comisión Nacional del Servicio Civil, realizando seguimiento y control de calidad para cada una de las actividades relacionadas con la etapa de pruebas escritas del proceso de selección.",
-  "Experto constructor y/o validador de ítems","10/2019, 11/2019","Universidad Libre","Bogotá, Colombia", "Realizar la construcción y validación de ítems de las pruebas básicas, funcionales y comportamentales de la convocatoria Distrito Capital - CNSC desarrollada para la Comisión Nacional del Servicio Civil.",
-    "Experto constructor y/o validador de ítems","10/2019, 11/2019","Universidad Libre","Bogotá, Colombia", "Realizar la construcción y validación de ítems de las pruebas básicas, funcionales y comportamentales de la convocatoria Territorial Norte desarrollada para la Comisión Nacional del Servicio Civil.",
-  "Psicólogo constructor de ítems","05/2020 - 06/2020","Universidad Francisco de Paula Santander","Bogotá, Colombia", "Realizar la construcción y validación de ítems de las pruebas básicas, funcionales y comportamentales del proceso de selección 437 - Valle del Cauca de la Comisión Nacional del Servicio Civil.",
-  "Psicólogo de apoyo","11/2017 - 01/2018, 03/2018 - 06/2018","Universidad Manuela Beltrán","Bogotá, Colombia", "Realizar la revisión de los parámetros técnicos y metodológicos de los ítems construidos para las pruebas escritas de los procesos de selección de la Agencia de Reincorporación Nacional - ARN, el  Instituto Geográfico Agustín Codazzi - IGAC y CAR - ANLA; hacer seguimiento al cargue de los ítems en el aplicativo de construcción; emitir conceptos técnicos frente a observaciones, quejas y/o reclamos que se realicen frente a los ítems; apoyar la elaboración de documentos y conceptos técnicos a entregar a la Comisión Nacional del Servicio Civil",
-  "Psicólogo de apoyo","11/2017 - 01/2018, 03/2018 - 06/2018","Universidad Manuela Beltrán","Bogotá, Colombia", "Realizar la revisión de los parámetros técnicos y metodológicos de los ítems construidos para las pruebas escritas del proceso de selección CAR - ANLA; hacer seguimiento al cargue de los ítems en el aplicativo de construcción; emitir conceptos técnicos frente a observaciones, quejas y/o reclamos que se realicen frente a los ítems",
-  "Constructor de ítems","09/2017, 11/2017", "Universidad Manuela Beltrán","Bogotá, Colombia","Construcción y validación de ítems para las pruebas básicas, funcionales y comportamentales de las pruebas básicas funcionales y comportamentales para la convocatoria 337 - IGAC desarrollada para la Comisión Nacional del Servicio Civil.",
-    "Constructor de ítems","09/2017, 11/2017", "Universidad Manuela Beltrán","Bogotá, Colombia","Construcción y validación de ítems para las pruebas básicas, funcionales y comportamentales de las pruebas básicas funcionales y comportamentales para la convocatoria 338 - ACR desarrollada para la Comisión Nacional del Servicio Civil.",
-  "Psicólogo clínico e investigador","07/2017 - 11/2018","Vida Resiliente SAS","Bogotá, Colombia","Diseño y aplicación de talleres psicoeducativos y terapias para niños, adolescentes y adultos",
-  "Psicólogo clínico e investigador","07/2017 - 11/2018","Vida Resiliente SAS","Bogotá, Colombia","Diseño de instrumentos de evaluación psicológica, investigación cuantitativa y análisis de datos de los servicios prestados."
-) %>%   detailed_entries(
+  "Profesional Especializado","11/2025 - Actualidad","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución · Orientación metodológica}",
+  "Profesional Especializado","11/2025 - Actualidad","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Desarrollo herramientas, instrumentos y procedimientos de medición psicológica y de competencias laborales para la Oficina de Personal, en el marco de la Carrera Especial del Instituto.",
+  "Profesional Especializado","11/2025 - Actualidad","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Defino los procedimientos de medición que soportan los procesos de selección de ingreso y ascenso, la evaluación del desempeño y los estudios de seguridad.",
+  "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Responsable técnico de la ejecución}",
+  "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Diseñé y validé herramientas de evaluación psicométrica para el sistema de carrera especial del INMLCF.",
+  "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Estructuré las pruebas para los grupos funcionales de la entidad.",
+  "Psicólogo experto en psicometría","02/2025 - 10/2025","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Apoyé la planeación y ejecución de los procesos de selección de la carrera especial.",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Orientación metodológica}",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Apoyé con enfoque psicométrico la planificación y ejecución de los procesos de selección.",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Apoyé la definición de la estructura de pruebas y de los ejes temáticos.",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Hice seguimiento, inspección y control a la elaboración, aplicación, análisis y calificación de las pruebas asignadas por el Despacho del Comisionado Edwin Arturo Ruiz Moreno.",
+  "Psicómetra de despacho","02/2025 - 10/2025","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Orienté metodológicamente al operador en la elaboración, análisis y calificación de las pruebas.",
+  "Investigador I","10/2024 - 12/2024","Universidad Nacional de Colombia","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Investigador I","10/2024 - 12/2024","Universidad Nacional de Colombia","Bogotá, Colombia","Analicé la estructura organizacional, el modelo de operación por procesos y el recurso humano de la ADRES.",
+  "Investigador I","10/2024 - 12/2024","Universidad Nacional de Colombia","Bogotá, Colombia","Participé en el diagnóstico y en la propuesta de rediseño organizacional de la entidad.",
+  "Analista de datos","09/2024 - 10/2024","Colegio Colombiano de Psicólogos","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Analista de datos","09/2024 - 10/2024","Colegio Colombiano de Psicólogos","Bogotá, Colombia","Realicé el análisis de datos y psicométrico del proyecto PR11683357 COLPSIC – DINCO – Embajada Americana.",
+  "Psicólogo experto en psicometría","02/2024 - 12/2024","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Responsable técnico de la ejecución}",
+  "Psicólogo experto en psicometría","02/2024 - 12/2024","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Diseñé y validé herramientas de evaluación psicométrica para el sistema de carrera especial del INMLCF.",
+  "Psicólogo experto en psicometría","02/2024 - 12/2024","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Estructuré las pruebas para los grupos funcionales de la entidad.",
+  "Psicólogo experto en psicometría","02/2024 - 12/2024","Instituto Nacional de Medicina Legal y Ciencias Forenses","Bogotá, Colombia","Apoyé la planeación y ejecución de los procesos de selección de la carrera especial.",
+  "Psicólogo","02/2023 - 01/2024","Secretaría de Educación Distrital","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Orientación metodológica}",
+  "Psicólogo","02/2023 - 01/2024","Secretaría de Educación Distrital","Bogotá, Colombia","Formulé y gestioné los indicadores del Sistema Multidimensional de Evaluación para la Calidad Educativa (SMECE).",
+  "Psicólogo","02/2023 - 01/2024","Secretaría de Educación Distrital","Bogotá, Colombia","Diseñé las historias de usuario de las herramientas de visualización del SMECE e hice seguimiento a su desarrollo e implementación.",
+  "Psicólogo","02/2023 - 01/2024","Secretaría de Educación Distrital","Bogotá, Colombia","Orienté el procesamiento de datos para la generación de información del SMECE.",
+  "Profesional de apoyo a pruebas y analista de datos","01/2023 - 12/2023","Fundación Universitaria del Área Andina","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Profesional de apoyo a pruebas y analista de datos","01/2023 - 12/2023","Fundación Universitaria del Área Andina","Bogotá, Colombia","Participé en el diseño, construcción, validación, análisis y calificación de las pruebas escritas y de ejecución de los procesos de selección Entidades del Orden Territorial 2022, Entidades del Orden Nacional 2022 y DIAN 2022, ejecutados para la CNSC.",
+  "Profesional de apoyo a pruebas y analista de datos","01/2023 - 12/2023","Fundación Universitaria del Área Andina","Bogotá, Colombia","Realicé el análisis de datos de estas pruebas.",
+  "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Orientación metodológica}",
+  "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Formulé y gestioné los indicadores del Sistema Multidimensional de Evaluación para la Calidad Educativa (SMECE).",
+  "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Diseñé las historias de usuario de las herramientas de visualización del SMECE e hice seguimiento a su desarrollo e implementación.",
+  "Psicólogo","08/2022 - 01/2023","Secretaría de Educación Distrital","Bogotá, Colombia","Orienté el procesamiento de datos para la generación de información del SMECE.",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","\\textit{Rol: Estructuración y seguimiento técnico · Orientación metodológica}",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Planeé y diseñé las estructuras de las pruebas escritas y de ejecución de los procesos de selección DIAN y Aerocivil.",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Elaboré el componente técnico de los documentos precontractuales para contratar a las instituciones de educación superior operadoras.",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Apoyé la supervisión del contrato con seguimiento y control de calidad de la construcción, validación, aplicación y calificación de las pruebas.",
+  "Psicómetra de despacho","12/2020 - 02/2023","Comisión Nacional del Servicio Civil","Bogotá, Colombia","Orienté metodológicamente al operador en la construcción y validación de ítems y en el análisis y calificación de las pruebas.",
+  "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","\\textit{Rol: Orientación metodológica}",
+  "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","Revisé los parámetros técnicos y metodológicos de los ítems construidos para las pruebas escritas del proceso de selección Territorial 2019.",
+  "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","Programé y dirigí talleres de validación de ítems con expertos temáticos e hice seguimiento a su cargue en el aplicativo de construcción.",
+  "Psicómetra de ítems","04/2020","Fundación Universitaria del Área Andina","Bogotá, Colombia","Emití conceptos técnicos frente a las observaciones de la CNSC sobre los ítems revisados.",
+  "Psicólogo consultor","02/2020 - 04/2020","R.H.T. Soluciones y Diagnósticos Empresariales Ltda.","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Psicólogo consultor","02/2020 - 04/2020","R.H.T. Soluciones y Diagnósticos Empresariales Ltda.","Bogotá, Colombia","Elaboré ítems para tres pruebas sobre los valores y comportamientos esperados en aspirantes, estudiantes de las escuelas de instrucción y oficiales y suboficiales activos de la Policía Nacional.",
+  "Psicólogo consultor","02/2020 - 04/2020","R.H.T. Soluciones y Diagnósticos Empresariales Ltda.","Bogotá, Colombia","Ajusté los ítems según las recomendaciones de los validadores.",
+  "Experto constructor y/o validador de ítems","10/2019 - 11/2019","Universidad Libre","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Experto constructor y/o validador de ítems","10/2019 - 11/2019","Universidad Libre","Bogotá, Colombia","Construí y validé ítems de las pruebas básicas, funcionales y comportamentales de la convocatoria Distrito Capital (CNSC).",
+  "Experto constructor y/o validador de ítems","10/2019 - 11/2019","Universidad Libre","Bogotá, Colombia","Construí y validé ítems de las pruebas básicas, funcionales y comportamentales de la convocatoria Territorial Norte (CNSC).",
+  "Psicólogo constructor de ítems","05/2019 - 06/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Psicólogo constructor de ítems","05/2019 - 06/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","Construí y validé ítems de las pruebas básicas, funcionales y comportamentales del proceso de selección 437 - Valle del Cauca (CNSC).",
+  "Psicólogo de apoyo a la coordinación de pruebas","03/2019 - 12/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Psicólogo de apoyo a la coordinación de pruebas","03/2019 - 12/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","Coordiné el diseño, construcción, validación, aplicación, análisis y calificación de las pruebas escritas del proceso de selección 437 - Valle del Cauca (CNSC), con seguimiento y control de calidad en cada etapa.",
+  "Psicólogo de apoyo a la coordinación de pruebas","03/2019 - 12/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","Revisé los parámetros técnicos y metodológicos de los ítems y dirigí talleres de validación con expertos temáticos.",
+  "Psicólogo de apoyo a la coordinación de pruebas","03/2019 - 12/2019","Universidad Francisco de Paula Santander","Bogotá, Colombia","Emití conceptos técnicos frente a las observaciones de la CNSC sobre los ítems revisados.",
+  "Psicólogo de apoyo","11/2017 - 01/2018, 03/2018 - 06/2018","Universidad Manuela Beltrán","Bogotá, Colombia","\\textit{Rol: Orientación metodológica}",
+  "Psicólogo de apoyo","11/2017 - 01/2018, 03/2018 - 06/2018","Universidad Manuela Beltrán","Bogotá, Colombia","Revisé los parámetros técnicos y metodológicos de los ítems de las pruebas escritas de los procesos de selección de la Agencia de Reincorporación Nacional (ARN), el Instituto Geográfico Agustín Codazzi (IGAC) y CAR - ANLA.",
+  "Psicólogo de apoyo","11/2017 - 01/2018, 03/2018 - 06/2018","Universidad Manuela Beltrán","Bogotá, Colombia","Emití conceptos técnicos frente a observaciones, quejas y reclamos sobre los ítems, e hice seguimiento a su cargue en el aplicativo de construcción.",
+  "Psicólogo de apoyo","11/2017 - 01/2018, 03/2018 - 06/2018","Universidad Manuela Beltrán","Bogotá, Colombia","Apoyé la elaboración de documentos y conceptos técnicos para la CNSC.",
+  "Constructor de ítems","09/2017, 11/2017","Universidad Manuela Beltrán","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución}",
+  "Constructor de ítems","09/2017, 11/2017","Universidad Manuela Beltrán","Bogotá, Colombia","Construí y validé ítems de las pruebas básicas, funcionales y comportamentales de las convocatorias 337 - IGAC y 338 - ACR (CNSC).",
+  "Psicólogo clínico e investigador","07/2017 - 11/2018","Vida Resiliente SAS","Bogotá, Colombia","\\textit{Rol: Responsable técnico de la ejecución · Orientación metodológica}",
+  "Psicólogo clínico e investigador","07/2017 - 11/2018","Vida Resiliente SAS","Bogotá, Colombia","Diseñé y apliqué talleres psicoeducativos y terapias para niños, adolescentes y adultos.",
+  "Psicólogo clínico e investigador","07/2017 - 11/2018","Vida Resiliente SAS","Bogotá, Colombia","Diseñé instrumentos de evaluación psicológica y orienté la investigación cuantitativa y el análisis de datos de los servicios prestados."
+) %>% dplyr::mutate(Desc = I(Desc)) %>%   detailed_entries(
     when = tiempo,
     where = Ciudad,
     what = Cargo,
@@ -92,7 +140,12 @@ tribble(
 ```{r}
 tribble(
   ~ Curso, ~Duracion, ~ year, ~ Institucion, ~ Lugar,
-  "Business Intelligence y Análisis de Big Data con Power Bi", "Duración: 80 horas", "10/11/2025 - 15/12/2025", "Corporación Instituto Colombiano de Cualificación Empresarial", "virtual, Colombia",
+  "Liderar en la Era Digital: Estrategias y Aptitudes Digitales", "Certificado de aprovechamiento - Duración: 30 horas", "18/11/2026", "Universidad Da Vinci", "Virtual, México",
+  "Gestión del Equipo en Teletrabajo", "Certificado de aprovechamiento - Duración: 22 horas", "26/10/2026", "Universidad Da Vinci", "Virtual, México",
+  "Búsqueda de Información en Internet", "Certificado de aprovechamiento - Duración: 10 horas", "22/10/2026", "Universidad Da Vinci", "Virtual, México",
+  "Programa sin código: No Code y Low Code", "Certificado de aprovechamiento - Duración: 7 horas", "07/05/2026", "Universidad Da Vinci", "Virtual, México",
+  "Diplomado en Fundamentos de Programación y Big Data", "Duración: 150 horas", "19/01/2026 - 15/02/2026", "Universidad Da Vinci", "Virtual, México",
+  "Diplomado en Business Intelligence y Análisis de Big Data con Power BI", "Duración: 80 horas", "10/11/2025 - 15/12/2025", "Corporación Instituto Colombiano de Cualificación Empresarial", "Virtual, Colombia",
   "Diplomado en Habilidades Directivas y Liderazgo", "Duración: 96 horas", "02/12/2024 - 06/07/2025", "Fundación Universitaria Internacional de la Rioja", "Virtual, Colombia"
 ) %>% 
   detailed_entries(
@@ -109,11 +162,12 @@ tribble(
 # Habilidades
 
 \begin{cvskills}
-  \cvskill{Informática}{R, Python, Shiny, Power Bi, SPSS, Winsteps, Markdown}
-  \cvskill{Análisis de datos}{Inferencia estadística, Análisis multivariado, Muestreo, Estadística no parámetrica, Modelos de regresión, Análisis de datos composicionales, Probabilidad, Análisis de inferencia causal, Visualización de datos, Metaanalisis}
-  \cvskill{Psicometría}{Construcción de ítems, Diseño de pruebas, Análisis y calificación de pruebas con TCT, Análisis y calificación de pruebas con TRI}
-  \cvskill{Inteligencia Artificial}{Modelos de aprendizaje supervisado, Modelos de aprendizaje no supervisado,Procesamiento de lenguaje natural, Procesamiento de imagenes, razonamiento automático}
-  \cvskill{idiomas}{Español, Inglés}
+  \cvskill{Psicometría}{Diseño de pruebas, Construcción y validación de ítems, Análisis y calificación de pruebas con TCT, Análisis y calificación de pruebas con TRI, Análisis de propiedades psicométricas (validez y confiabilidad), Medición de competencias laborales}
+  \cvskill{Análisis de datos}{Inferencia estadística, Probabilidad, Muestreo, Modelos de regresión, Análisis multivariado, Estadística no paramétrica, Análisis de datos composicionales, Inferencia causal, Metaanálisis, Visualización de datos, Construcción de indicadores}
+  \cvskill{Inteligencia Artificial}{Modelos de aprendizaje supervisado, Modelos de aprendizaje no supervisado, Procesamiento de lenguaje natural, Procesamiento de imágenes, Razonamiento automático}
+  \cvskill{Informática}{R (Shiny, R Markdown), Python, Power BI, SPSS, Winsteps, Herramientas No Code / Low Code}
+  \cvskill{Competencias transversales}{Liderazgo, Gestión de equipos remotos, Comunicación técnica escrita, Facilitación de grupos de trabajo, Pensamiento analítico}
+  \cvskill{Idiomas}{Español (nativo), Inglés}
 \end{cvskills}
 
 
