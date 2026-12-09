@@ -138,7 +138,7 @@ tribble(
 ```{r}
 tribble(
   ~ Curso, ~Duracion, ~ year, ~ Institucion, ~ Lugar,
-  "Liderar en la Era Digital: Estrategias y Aptitudes Digitales", "Certificado de aprovechamiento - Duración: 30 horas", "", "Universidad Da Vinci", "Virtual, México",
+  "Liderar en la Era Digital: Estrategias y Aptitudes Digitales", "Certificado de aprovechamiento - Duración: 30 horas", "18/11/2026", "Universidad Da Vinci", "Virtual, México",
   "Gestión del Equipo en Teletrabajo", "Certificado de aprovechamiento - Duración: 22 horas", "26/10/2026", "Universidad Da Vinci", "Virtual, México",
   "Búsqueda de Información en Internet", "Certificado de aprovechamiento - Duración: 10 horas", "22/10/2026", "Universidad Da Vinci", "Virtual, México",
   "Programa sin código: No Code y Low Code", "Certificado de aprovechamiento - Duración: 7 horas", "07/05/2026", "Universidad Da Vinci", "Virtual, México",
