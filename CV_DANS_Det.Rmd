@@ -1,7 +1,7 @@
 ---
 name: Daniel Alejandro
 surname: Neira Sierra
-position: "Psicólogo Especialista en Estadística Aplicada e Inteligencia Artificial"
+position: "Psicólogo y analista de datos · Medición psicológica, estadística aplicada e inteligencia artificial"
 address: "Bogotá D.C., Colombia"
 phone: +57 3043553863
 email: "daneira66@outlook.com"
